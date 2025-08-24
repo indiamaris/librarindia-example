@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Simples - Librarindia UI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>Teste Simples - Librarindia UI</h1>
+        <p>Esta página testa se os estilos estão sendo carregados corretamente.</p>
+
+        <div class="test-section">
+            <h3>Teste de Botões com Data Attributes</h3>
+            <div class="button-row">
+                <button data-librarindia="button" data-variant="primary">Primário</button>
+                <button data-librarindia="button" data-variant="secondary">Secundário</button>
+                <button data-librarindia="button" data-variant="success">Sucesso</button>
+                <button data-librarindia="button" data-variant="warning">Aviso</button>
+                <button data-librarindia="button" data-variant="error">Erro</button>
+            </div>
+            <div class="button-row">
+                <button data-librarindia="button" data-variant="outlined">Outlined</button>
+                <button data-librarindia="button" data-variant="text">Text</button>
+                <button data-librarindia="button" data-size="small">Pequeno</button>
+                <button data-librarindia="button" data-size="large">Grande</button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Teste de Inputs</h3>
+            <div style="margin: 10px 0;">
+                <input data-librarindia="input" data-type="text" data-placeholder="Digite algo" data-label="Nome">
+            </div>
+            <div style="margin: 10px 0;">
+                <input data-librarindia="input" data-type="email" data-placeholder="email@exemplo.com"
+                    data-label="Email">
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Teste de Cards</h3>
+            <div data-librarindia="card" class="librarindia-card">
+                <div class="librarindia-card__content">
+                    <h4>Card de Teste</h4>
+                    <p>Este é um card de teste para verificar se os estilos estão funcionando.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Teste de Importação CSS</h3>
+            <div class="test-import">
+                Este elemento deve ter fundo vermelho e borda azul se o CSS estiver sendo importado corretamente.
+            </div>
+            <div class="test-variables">
+                Este elemento deve ter fundo verde e texto vermelho se as variáveis CSS estiverem funcionando.
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Status dos Estilos</h3>
+            <div id="status" style="background: #f0f0f0; padding: 10px; border-radius: 4px; font-family: monospace;">
+                Verificando estilos...
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const statusDiv = document.getElementById('status');
+
+        function updateStatus(message) {
+            statusDiv.innerHTML += message + '<br>';
+            statusDiv.scrollTop = statusDiv.scrollHeight;
+        }
+
+        updateStatus('🚀 Iniciando teste...');
+
+        try {
+            // Tentar importar a biblioteca
+            updateStatus('📦 Importando biblioteca...');
+
+            // Aguardar um pouco para simular carregamento
+            setTimeout(async () => {
+                try {
+                    const LibrarindiaUI = await import('./src/index.js');
+                    updateStatus('✅ Biblioteca importada com sucesso!');
+
+                    // Aguardar inicialização
+                    document.addEventListener('librarindia:init', (event) => {
+                        updateStatus('🎉 Biblioteca inicializada!');
+                        const ui = event.detail.library;
+                        updateStatus(`📊 Versão: ${ui.getVersion()}`);
+                        updateStatus(`🎨 Tema atual: ${ui.getCurrentTheme()}`);
+                    });
+
+                    // Verificar estilos após um tempo
+                    setTimeout(() => {
+                        updateStatus('🔍 Verificando estilos...');
+
+                        // Verificar se as variáveis CSS estão definidas
+                        const root = document.documentElement;
+                        const computedStyle = getComputedStyle(root);
+                        const primaryColor = computedStyle.getPropertyValue('--primary-500');
+                        updateStatus(`🎨 Cor primária: ${primaryColor || 'não definida'}`);
+
+                        // Verificar componentes
+                        const buttons = document.querySelectorAll('[data-librarindia="button"]');
+                        const inputs = document.querySelectorAll('[data-librarindia="input"]');
+                        const cards = document.querySelectorAll('[data-librarindia="card"]');
+
+                        updateStatus(`🔘 Botões: ${buttons.length}`);
+                        updateStatus(`📝 Inputs: ${inputs.length}`);
+                        updateStatus(`🃏 Cards: ${cards.length}`);
+
+                        // Verificar se os botões têm estilos aplicados
+                        if (buttons.length > 0) {
+                            const firstButton = buttons[ 0 ];
+                            const buttonStyle = getComputedStyle(firstButton);
+                            const backgroundColor = buttonStyle.backgroundColor;
+                            updateStatus(`🔘 Cor de fundo do botão: ${backgroundColor}`);
+
+                            // Verificar se o botão tem a classe correta
+                            if (firstButton.classList.contains('librarindia-btn')) {
+                                updateStatus('✅ Classes CSS aplicadas corretamente');
+                            } else {
+                                updateStatus('❌ Classes CSS não aplicadas');
+                            }
+                        }
+
+                        updateStatus('✅ Verificação concluída!');
+                    }, 2000);
+
+                } catch (error) {
+                    updateStatus(`❌ Erro ao importar: ${error.message}`);
+                }
+            }, 1000);
+
+        } catch (error) {
+            updateStatus(`❌ Erro geral: ${error.message}`);
+        }
+    </script>
+</body>
+
+</html>

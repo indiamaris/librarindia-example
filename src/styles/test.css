@@ -1,0 +1,20 @@
+/* Arquivo de teste para verificar se os estilos estão sendo importados */
+.test-import {
+  background-color: red !important;
+  color: white !important;
+  padding: 10px;
+  border: 2px solid blue;
+}
+
+/* Teste de variáveis CSS */
+:root {
+  --test-color: #ff0000;
+  --test-bg: #00ff00;
+}
+
+.test-variables {
+  background-color: var(--test-bg);
+  color: var(--test-color);
+  padding: 10px;
+  margin: 10px 0;
+}
