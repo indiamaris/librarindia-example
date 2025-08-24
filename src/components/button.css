@@ -19,6 +19,7 @@
   min-height: 44px;
   background-color: var(--neutral-200);
   color: var(--text-primary);
+  margin: var(--spacing-xs);
 }
 
 .librarindia-btn:focus {
@@ -91,10 +92,24 @@
   border-color: var(--success);
 }
 
+.librarindia-btn--success:hover:not(:disabled) {
+  background-color: var(--success);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
 .librarindia-btn--warning {
   background-color: var(--warning);
   color: white;
   border-color: var(--warning);
+}
+
+.librarindia-btn--warning:hover:not(:disabled) {
+  background-color: var(--warning);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .librarindia-btn--error {
@@ -103,10 +118,24 @@
   border-color: var(--error);
 }
 
+.librarindia-btn--error:hover:not(:disabled) {
+  background-color: var(--error);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
 .librarindia-btn--info {
   background-color: var(--info);
   color: white;
   border-color: var(--info);
+}
+
+.librarindia-btn--info:hover:not(:disabled) {
+  background-color: var(--info);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 /* Tamanhos */

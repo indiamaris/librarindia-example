@@ -16,13 +16,7 @@ module.exports = {
         test: /\.css$/,
         use: [
           'style-loader',
-          {
-            loader: 'css-loader',
-            options: {
-              importLoaders: 1,
-              sourceMap: true
-            }
-          }
+          'css-loader'
         ]
       }
     ]
@@ -30,8 +24,7 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: './src/demo.html',
-      filename: 'index.html',
-      inject: 'head'
+      filename: 'index.html'
     })
   ],
   devServer: {
@@ -40,6 +33,5 @@ module.exports = {
     port: 3000,
     open: true
   },
-  mode: 'development',
-  devtool: 'source-map'
+  mode: 'development'
 };

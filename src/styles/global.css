@@ -121,6 +121,17 @@ body {
   margin-bottom: var(--spacing-md);
 }
 
+/* Estilos específicos para a seção de Utilitários */
+.demo-section:last-child .demo-controls {
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.demo-section:last-child .demo-controls button {
+  flex: 1;
+  min-width: 120px;
+}
+
 /* Header da demonstração */
 .demo-header {
   background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
@@ -195,6 +206,32 @@ body {
   margin-top: var(--spacing-lg);
 }
 
+/* Estilos para botões específicos */
+#show-success,
+#show-error,
+#show-warning,
+#show-info {
+  margin: var(--spacing-xs);
+}
+
+#show-modal,
+#show-form-modal {
+  margin: var(--spacing-xs);
+}
+
+#fade-in,
+#fade-out,
+#slide-down,
+#slide-up {
+  margin: var(--spacing-xs);
+}
+
+#validate-email,
+#validate-phone,
+#validate-url {
+  margin: var(--spacing-xs);
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
   .demo-container {
@@ -215,5 +252,13 @@ body {
   
   .demo-form-row {
     grid-template-columns: 1fr;
+  }
+  
+  .demo-controls {
+    flex-direction: column;
+  }
+  
+  .demo-controls button {
+    width: 100%;
   }
 }

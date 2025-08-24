@@ -1,4 +1,4 @@
-# Librarindia UI
+# Librarindia UI JS
 
 Uma biblioteca de componentes UI moderna e personalizável,com sistema de temas flexível e componentes responsivos.
 

@@ -1,16 +1,16 @@
-// Importar componentes
-import { Button } from './components/button.js';
-import { Card } from './components/card.js';
-import { Input } from './components/input.js';
-import { ThemeManager, getThemeManager } from './theme-manager.js';
-
-// Importar estilos
+// Importar estilos primeiro
 import './components/button.css';
 import './components/card.css';
 import './components/input.css';
 import './styles/global.css';
 import './themes/base-theme.css';
 import './themes/dark-theme.css';
+
+// Importar componentes depois
+import { Button } from './components/button.js';
+import { Card } from './components/card.js';
+import { Input } from './components/input.js';
+import { ThemeManager, getThemeManager } from './theme-manager.js';
 
 // Classe principal da biblioteca
 class LibrarindiaUI {
