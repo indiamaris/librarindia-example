@@ -1,0 +1,276 @@
+.librarindia-card {
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  border: 1px solid var(--border-color-light);
+}
+
+.librarindia-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.librarindia-card:focus-within {
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+/* Cabeçalho do card */
+.librarindia-card__header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color-light);
+  background-color: var(--bg-tertiary);
+}
+
+.librarindia-card__header--primary {
+  background-color: var(--primary-500);
+  color: white;
+}
+
+.librarindia-card__header--secondary {
+  background-color: var(--secondary-500);
+  color: white;
+}
+
+.librarindia-card__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  color: inherit;
+}
+
+.librarindia-card__subtitle {
+  margin: var(--spacing-xs) 0 0 0;
+  font-size: var(--font-size-sm);
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* Conteúdo do card */
+.librarindia-card__content {
+  padding: var(--spacing-lg);
+}
+
+.librarindia-card__content--compact {
+  padding: var(--spacing-md);
+}
+
+.librarindia-card__content--spacious {
+  padding: var(--spacing-xl);
+}
+
+/* Rodapé do card */
+.librarindia-card__footer {
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--border-color-light);
+  background-color: var(--bg-tertiary);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.librarindia-card__footer--left {
+  justify-content: flex-start;
+}
+
+.librarindia-card__footer--center {
+  justify-content: center;
+}
+
+.librarindia-card__footer--space-between {
+  justify-content: space-between;
+}
+
+/* Card com imagem */
+.librarindia-card__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.librarindia-card__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--transition-normal);
+}
+
+.librarindia-card:hover .librarindia-card__media img {
+  transform: scale(1.05);
+}
+
+.librarindia-card__media-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: var(--spacing-lg);
+  color: white;
+}
+
+.librarindia-card__media-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+/* Card com ações */
+.librarindia-card__actions {
+  padding: var(--spacing-md) var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.librarindia-card__actions--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.librarindia-card__actions--center {
+  justify-content: center;
+}
+
+.librarindia-card__actions--space-between {
+  justify-content: space-between;
+}
+
+/* Variantes de card */
+.librarindia-card--elevated {
+  box-shadow: var(--shadow-lg);
+}
+
+.librarindia-card--elevated:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.librarindia-card--outlined {
+  box-shadow: none;
+  border: 2px solid var(--border-color);
+}
+
+.librarindia-card--outlined:hover {
+  border-color: var(--primary-300);
+  box-shadow: none;
+  transform: none;
+}
+
+.librarindia-card--flat {
+  box-shadow: none;
+  border: none;
+}
+
+.librarindia-card--flat:hover {
+  box-shadow: none;
+  transform: none;
+  background-color: var(--bg-tertiary);
+}
+
+/* Card interativo */
+.librarindia-card--interactive {
+  cursor: pointer;
+}
+
+.librarindia-card--interactive:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.librarindia-card--interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Card de loading */
+.librarindia-card--loading {
+  pointer-events: none;
+}
+
+.librarindia-card--loading .librarindia-card__content {
+  position: relative;
+  min-height: 100px;
+}
+
+.librarindia-card__skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--neutral-200) 25%,
+    var(--neutral-100) 50%,
+    var(--neutral-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--border-radius-sm);
+  height: 20px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.librarindia-card__skeleton--title {
+  height: 28px;
+  width: 70%;
+}
+
+.librarindia-card__skeleton--text {
+  height: 16px;
+  width: 100%;
+}
+
+.librarindia-card__skeleton--text:last-child {
+  width: 60%;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Card responsivo */
+@media (max-width: 768px) {
+  .librarindia-card__header,
+  .librarindia-card__content,
+  .librarindia-card__footer {
+    padding: var(--spacing-md);
+  }
+  
+  .librarindia-card__actions {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .librarindia-card__title {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Card com gradiente */
+.librarindia-card--gradient {
+  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+  color: white;
+}
+
+.librarindia-card--gradient .librarindia-card__header,
+.librarindia-card--gradient .librarindia-card__footer {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Card com bordas arredondadas */
+.librarindia-card--rounded {
+  border-radius: var(--border-radius-xl);
+}
+
+.librarindia-card--rounded .librarindia-card__media {
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+}
