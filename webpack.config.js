@@ -14,19 +14,32 @@ module.exports = {
     rules: [
       {
         test: /\.css$/,
-        use: ['style-loader', 'css-loader']
+        use: [
+          'style-loader',
+          {
+            loader: 'css-loader',
+            options: {
+              importLoaders: 1,
+              sourceMap: true
+            }
+          }
+        ]
       }
     ]
   },
   plugins: [
     new HtmlWebpackPlugin({
       template: './src/demo.html',
-      filename: 'index.html'
+      filename: 'index.html',
+      inject: 'head'
     })
   ],
   devServer: {
     static: './dist',
     hot: true,
-    port: 3000
-  }
+    port: 3000,
+    open: true
+  },
+  mode: 'development',
+  devtool: 'source-map'
 };

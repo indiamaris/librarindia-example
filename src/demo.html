@@ -1,229 +1,38 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Librarindia UI - Demonstração</title>
   <meta name="description" content="Biblioteca de componentes UI similar ao Material UI com temas personalizáveis">
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-  
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Roboto', sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      transition: background-color var(--transition-normal), color var(--transition-normal);
-    }
-    
-    .demo-header {
-      background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
-      color: white;
-      padding: var(--spacing-3xl) var(--spacing-lg);
-      text-align: center;
-    }
-    
-    .demo-header h1 {
-      font-size: var(--font-size-4xl);
-      font-weight: var(--font-weight-light);
-      margin: 0 0 var(--spacing-md) 0;
-    }
-    
-    .demo-header p {
-      font-size: var(--font-size-lg);
-      opacity: 0.9;
-      margin: 0;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    
-    .demo-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: var(--spacing-xl);
-    }
-    
-    .demo-section {
-      margin-bottom: var(--spacing-3xl);
-    }
-    
-    .demo-section h2 {
-      font-size: var(--font-size-3xl);
-      font-weight: var(--font-weight-medium);
-      color: var(--text-primary);
-      margin-bottom: var(--spacing-lg);
-      padding-bottom: var(--spacing-sm);
-      border-bottom: 2px solid var(--primary-200);
-    }
-    
-    .demo-section p {
-      font-size: var(--font-size-md);
-      color: var(--text-secondary);
-      margin-bottom: var(--spacing-lg);
-      line-height: 1.6;
-    }
-    
-    .demo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: var(--spacing-lg);
-      margin-bottom: var(--spacing-xl);
-    }
-    
-    .demo-item {
-      background: var(--bg-secondary);
-      border-radius: var(--border-radius-lg);
-      padding: var(--spacing-lg);
-      border: 1px solid var(--border-color-light);
-      transition: all var(--transition-normal);
-    }
-    
-    .demo-item:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    
-    .demo-item h3 {
-      font-size: var(--font-size-xl);
-      font-weight: var(--font-weight-medium);
-      margin: 0 0 var(--spacing-md) 0;
-      color: var(--text-primary);
-    }
-    
-    .demo-item p {
-      font-size: var(--font-size-sm);
-      color: var(--text-secondary);
-      margin-bottom: var(--spacing-md);
-    }
-    
-    .demo-controls {
-      display: flex;
-      gap: var(--spacing-sm);
-      flex-wrap: wrap;
-      margin-bottom: var(--spacing-md);
-    }
-    
-    .demo-code {
-      background: var(--neutral-900);
-      color: var(--neutral-100);
-      padding: var(--spacing-md);
-      border-radius: var(--border-radius-md);
-      font-family: 'Roboto Mono', monospace;
-      font-size: var(--font-size-sm);
-      overflow-x: auto;
-      margin-top: var(--spacing-md);
-    }
-    
-    .theme-toggle-container {
-      position: fixed;
-      top: var(--spacing-lg);
-      right: var(--spacing-lg);
-      z-index: var(--z-index-fixed);
-    }
-    
-    .demo-form {
-      background: var(--bg-secondary);
-      border-radius: var(--border-radius-lg);
-      padding: var(--spacing-xl);
-      border: 1px solid var(--border-color-light);
-    }
-    
-    .demo-form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-lg);
-      margin-bottom: var(--spacing-lg);
-    }
-    
-    .demo-form-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-sm);
-    }
-    
-    .demo-form-group label {
-      font-weight: var(--font-weight-medium);
-      color: var(--text-primary);
-    }
-    
-    .demo-form-group input,
-    .demo-form-group select,
-    .demo-form-group textarea {
-      padding: var(--spacing-sm);
-      border: 2px solid var(--border-color);
-      border-radius: var(--border-radius-md);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: inherit;
-      transition: border-color var(--transition-normal);
-    }
-    
-    .demo-form-group input:focus,
-    .demo-form-group select:focus,
-    .demo-form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary-500);
-    }
-    
-    .demo-form-actions {
-      display: flex;
-      gap: var(--spacing-sm);
-      justify-content: flex-end;
-      margin-top: var(--spacing-lg);
-    }
-    
-    .demo-notification {
-      position: fixed;
-      top: var(--spacing-lg);
-      left: var(--spacing-lg);
-      z-index: var(--z-index-tooltip);
-    }
-    
-    @media (max-width: 768px) {
-      .demo-container {
-        padding: var(--spacing-md);
-      }
-      
-      .demo-header {
-        padding: var(--spacing-xl) var(--spacing-md);
-      }
-      
-      .demo-header h1 {
-        font-size: var(--font-size-3xl);
-      }
-      
-      .demo-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .demo-form-row {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
 </head>
+
 <body>
   <!-- Container para o toggle de tema -->
   <div class="theme-toggle-container"></div>
-  
+
   <!-- Header da demonstração -->
   <header class="demo-header">
     <h1>Librarindia UI</h1>
-    <p>Uma biblioteca de componentes UI moderna e personalizável, similar ao Material UI, com sistema de temas flexível e componentes responsivos.</p>
+    <p>Uma biblioteca de componentes UI simples,moderna e personalizável, com sistema de temas flexível
+      e componentes responsivos.</p>
   </header>
-  
+
   <!-- Container principal -->
   <div class="demo-container">
     <!-- Seção de Botões -->
     <section class="demo-section">
       <h2>Botões</h2>
       <p>Componentes de botão com diferentes variantes, tamanhos e estados.</p>
-      
+
       <div class="demo-grid">
         <div class="demo-item">
           <h3>Variantes de Cor</h3>
@@ -236,7 +45,7 @@
             <button data-librarindia="button" data-variant="error">Erro</button>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Estilos de Botão</h3>
           <p>Diferentes estilos visuais para o mesmo componente.</p>
@@ -246,7 +55,7 @@
             <button data-librarindia="button" data-variant="text">Text</button>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Tamanhos</h3>
           <p>Botões em diferentes tamanhos para diferentes contextos.</p>
@@ -256,7 +65,7 @@
             <button data-librarindia="button" data-size="large">Grande</button>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Estados</h3>
           <p>Botões em diferentes estados funcionais.</p>
@@ -268,12 +77,12 @@
         </div>
       </div>
     </section>
-    
+
     <!-- Seção de Inputs -->
     <section class="demo-section">
       <h2>Campos de Entrada</h2>
       <p>Componentes de input com validação, ícones e diferentes tipos.</p>
-      
+
       <div class="demo-grid">
         <div class="demo-item">
           <h3>Tipos de Input</h3>
@@ -284,7 +93,7 @@
             <input data-librarindia="input" data-type="password" data-placeholder="Sua senha" data-label="Senha">
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Inputs com Ícones</h3>
           <p>Campos com ícones para melhor usabilidade.</p>
@@ -294,16 +103,18 @@
             <input data-librarindia="input" data-type="email" data-placeholder="Email" data-icon="📧">
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Validação</h3>
           <p>Campos com validação em tempo real.</p>
           <div class="demo-controls">
-            <input data-librarindia="input" data-type="text" data-placeholder="Campo obrigatório" data-label="Obrigatório" data-required="true">
-            <input data-librarindia="input" data-type="text" data-placeholder="Máximo 10 chars" data-label="Limitado" data-max-length="10">
+            <input data-librarindia="input" data-type="text" data-placeholder="Campo obrigatório"
+              data-label="Obrigatório" data-required="true">
+            <input data-librarindia="input" data-type="text" data-placeholder="Máximo 10 chars" data-label="Limitado"
+              data-max-length="10">
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Variantes</h3>
           <p>Diferentes estilos visuais para os campos.</p>
@@ -314,12 +125,12 @@
         </div>
       </div>
     </section>
-    
+
     <!-- Seção de Cards -->
     <section class="demo-section">
       <h2>Cards</h2>
       <p>Componentes de card para exibir conteúdo organizado e interativo.</p>
-      
+
       <div class="demo-grid">
         <div class="demo-item">
           <h3>Card Simples</h3>
@@ -331,7 +142,7 @@
             </div>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Card com Cabeçalho</h3>
           <p>Card com cabeçalho destacado e conteúdo organizado.</p>
@@ -345,7 +156,7 @@
             </div>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Card Interativo</h3>
           <p>Card que responde a cliques e interações.</p>
@@ -356,7 +167,7 @@
             </div>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Card com Ações</h3>
           <p>Card com botões de ação no rodapé.</p>
@@ -373,31 +184,33 @@
         </div>
       </div>
     </section>
-    
+
     <!-- Seção de Formulário -->
     <section class="demo-section">
       <h2>Formulário Completo</h2>
       <p>Exemplo de formulário usando todos os componentes da biblioteca.</p>
-      
+
       <form class="demo-form">
         <div class="demo-form-row">
           <div class="demo-form-group">
             <label for="name">Nome Completo</label>
-            <input data-librarindia="input" id="name" data-type="text" data-placeholder="Seu nome completo" data-required="true">
+            <input data-librarindia="input" id="name" data-type="text" data-placeholder="Seu nome completo"
+              data-required="true">
           </div>
-          
+
           <div class="demo-form-group">
             <label for="email">Email</label>
-            <input data-librarindia="input" id="email" data-type="email" data-placeholder="seu@email.com" data-required="true">
+            <input data-librarindia="input" id="email" data-type="email" data-placeholder="seu@email.com"
+              data-required="true">
           </div>
         </div>
-        
+
         <div class="demo-form-row">
           <div class="demo-form-group">
             <label for="phone">Telefone</label>
             <input data-librarindia="input" id="phone" data-type="tel" data-placeholder="(11) 99999-9999">
           </div>
-          
+
           <div class="demo-form-group">
             <label for="city">Cidade</label>
             <select data-librarindia="input" id="city">
@@ -408,24 +221,24 @@
             </select>
           </div>
         </div>
-        
+
         <div class="demo-form-group">
           <label for="message">Mensagem</label>
           <textarea data-librarindia="input" id="message" data-placeholder="Sua mensagem aqui..." rows="4"></textarea>
         </div>
-        
+
         <div class="demo-form-actions">
           <button data-librarindia="button" data-variant="text" type="button">Cancelar</button>
           <button data-librarindia="button" data-variant="primary" type="submit">Enviar</button>
         </div>
       </form>
     </section>
-    
+
     <!-- Seção de Utilitários -->
     <section class="demo-section">
       <h2>Utilitários</h2>
       <p>Funções e componentes utilitários da biblioteca.</p>
-      
+
       <div class="demo-grid">
         <div class="demo-item">
           <h3>Notificações</h3>
@@ -437,7 +250,7 @@
             <button id="show-info">Info</button>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Modais</h3>
           <p>Abrir modais para conteúdo importante.</p>
@@ -446,7 +259,7 @@
             <button id="show-form-modal">Modal com Formulário</button>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Animações</h3>
           <p>Efeitos de animação para elementos da página.</p>
@@ -457,7 +270,7 @@
             <button id="slide-up">Slide Up</button>
           </div>
         </div>
-        
+
         <div class="demo-item">
           <h3>Validação</h3>
           <p>Funções de validação para diferentes tipos de dados.</p>
@@ -469,105 +282,39 @@
         </div>
       </div>
     </section>
-    
-    <!-- Seção de Código -->
-    <section class="demo-section">
-      <h2>Como Usar</h2>
-      <p>Exemplos de código para implementar os componentes em seu projeto.</p>
-      
-      <div class="demo-item">
-        <h3>Instalação e Uso Básico</h3>
-        <div class="demo-code">
-// Importar a biblioteca
-import LibrarindiaUI from './librarindia-ui.js';
-
-// Criar instância
-const ui = new LibrarindiaUI();
-
-// Criar componentes
-const button = ui.createButton({
-  variant: 'primary',
-  size: 'large',
-  text: 'Clique aqui'
-});
-
-// Adicionar ao DOM
-document.body.appendChild(button.element);
-        </div>
-      </div>
-      
-      <div class="demo-item">
-        <h3>Gerenciamento de Temas</h3>
-        <div class="demo-code">
-// Obter gerenciador de temas
-const themeManager = ui.getThemeManager();
-
-// Alternar tema
-themeManager.toggleTheme();
-
-// Definir tema específico
-themeManager.setTheme('dark');
-
-// Verificar tema atual
-console.log(themeManager.getCurrentTheme());
-        </div>
-      </div>
-      
-      <div class="demo-item">
-        <h3>Componentes com Data Attributes</h3>
-        <div class="demo-code">
-<!-- HTML com data attributes -->
-<button data-librarindia="button" 
-        data-variant="primary" 
-        data-size="large">
-  Botão Automático
-</button>
-
-<input data-librarindia="input" 
-       data-type="email" 
-       data-placeholder="Email"
-       data-required="true">
-
-<div data-librarindia="card" 
-     data-interactive="true">
-  Card interativo
-</div>
-        </div>
-      </div>
-    </section>
   </div>
-  
+
   <!-- Scripts -->
   <script type="module">
     import LibrarindiaUI from './index.js';
-    
+
     // Aguardar a biblioteca inicializar
     document.addEventListener('librarindia:init', (event) => {
       const ui = event.detail.library;
       console.log('Biblioteca inicializada:', ui);
-      
+
       // Configurar eventos de demonstração
       setupDemoEvents(ui);
     });
-    
+
     function setupDemoEvents(ui) {
       // Notificações
       document.getElementById('show-success').addEventListener('click', () => {
         ui.showNotification('Operação realizada com sucesso!', 'success');
       });
-      
+
       document.getElementById('show-error').addEventListener('click', () => {
         ui.showNotification('Ocorreu um erro na operação.', 'error');
       });
-      
+
       document.getElementById('show-warning').addEventListener('click', () => {
         ui.showNotification('Atenção: verifique os dados inseridos.', 'warning');
       });
-      
+
       document.getElementById('show-info').addEventListener('click', () => {
         ui.showNotification('Informação importante para o usuário.', 'info');
       });
-      
+
       // Modais
       document.getElementById('show-modal').addEventListener('click', () => {
         ui.showModal(`
@@ -581,7 +328,7 @@ console.log(themeManager.getCurrentTheme());
           `
         });
       });
-      
+
       document.getElementById('show-form-modal').addEventListener('click', () => {
         ui.showModal(`
           <div class="demo-form">
@@ -602,26 +349,26 @@ console.log(themeManager.getCurrentTheme());
           `
         });
       });
-      
+
       // Animações
       const demoContent = document.querySelector('.demo-container');
-      
+
       document.getElementById('fade-in').addEventListener('click', () => {
         ui.fadeIn(demoContent);
       });
-      
+
       document.getElementById('fade-out').addEventListener('click', () => {
         ui.fadeOut(demoContent);
       });
-      
+
       document.getElementById('slide-down').addEventListener('click', () => {
         ui.slideDown(demoContent);
       });
-      
+
       document.getElementById('slide-up').addEventListener('click', () => {
         ui.slideUp(demoContent);
       });
-      
+
       // Validação
       document.getElementById('validate-email').addEventListener('click', () => {
         const email = prompt('Digite um email para validar:');
@@ -633,7 +380,7 @@ console.log(themeManager.getCurrentTheme());
           );
         }
       });
-      
+
       document.getElementById('validate-phone').addEventListener('click', () => {
         const phone = prompt('Digite um telefone para validar:');
         if (phone) {
@@ -644,7 +391,7 @@ console.log(themeManager.getCurrentTheme());
           );
         }
       });
-      
+
       document.getElementById('validate-url').addEventListener('click', () => {
         const url = prompt('Digite uma URL para validar:');
         if (url) {
@@ -655,15 +402,15 @@ console.log(themeManager.getCurrentTheme());
           );
         }
       });
-      
+
       // Formulário
       const form = document.querySelector('.demo-form');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        
+
         const formData = new FormData(form);
         const data = Object.fromEntries(formData);
-        
+
         if (data.name && data.email) {
           ui.showNotification('Formulário enviado com sucesso!', 'success');
           form.reset();
@@ -671,13 +418,13 @@ console.log(themeManager.getCurrentTheme());
           ui.showNotification('Por favor, preencha todos os campos obrigatórios.', 'error');
         }
       });
-      
+
       // Cards interativos
       document.addEventListener('librarindia:card:click', (event) => {
         const card = event.detail.card;
         ui.showNotification(`Card clicado: ${card.element.textContent.trim().substring(0, 30)}...`, 'info');
       });
-      
+
       // Botões
       document.addEventListener('librarindia:button:click', (event) => {
         const button = event.detail.button;
@@ -686,4 +433,9 @@ console.log(themeManager.getCurrentTheme());
     }
   </script>
 </body>
+
+</html>
+
+</body>
+
 </html>

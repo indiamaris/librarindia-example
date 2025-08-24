@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste Librarindia UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .test-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .test-section h3 {
+      margin-top: 0;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1>Teste Librarindia UI</h1>
+    <p>Esta página testa se os estilos estão sendo carregados corretamente.</p>
+    
+    <div class="test-section">
+      <h3>Teste de Botões</h3>
+      <button data-librarindia="button" data-variant="primary">Botão Primário</button>
+      <button data-librarindia="button" data-variant="secondary">Botão Secundário</button>
+      <button data-librarindia="button" data-variant="outlined">Botão Outlined</button>
+    </div>
+    
+    <div class="test-section">
+      <h3>Teste de Inputs</h3>
+      <input data-librarindia="input" data-type="text" data-placeholder="Digite algo" data-label="Nome">
+      <br><br>
+      <input data-librarindia="input" data-type="email" data-placeholder="email@exemplo.com" data-label="Email">
+    </div>
+    
+    <div class="test-section">
+      <h3>Teste de Cards</h3>
+      <div data-librarindia="card" class="librarindia-card">
+        <div class="librarindia-card__content">
+          <h4>Card de Teste</h4>
+          <p>Este é um card de teste para verificar se os estilos estão funcionando.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="test-section">
+      <h3>Console</h3>
+      <p>Abra o console do navegador para ver as mensagens de debug.</p>
+      <div id="console-output" style="background: #f0f0f0; padding: 10px; border-radius: 4px; font-family: monospace; height: 100px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    // Função para log no console da página
+    function log(message) {
+      console.log(message);
+      const output = document.getElementById('console-output');
+      if (output) {
+        output.innerHTML += message + '<br>';
+        output.scrollTop = output.scrollHeight;
+      }
+    }
+
+    log('🚀 Iniciando teste da Librarindia UI...');
+    
+    try {
+      // Importar a biblioteca
+      log('📦 Importando biblioteca...');
+      const LibrarindiaUI = await import('./src/index.js');
+      log('✅ Biblioteca importada com sucesso!');
+      
+      // Aguardar inicialização
+      document.addEventListener('librarindia:init', (event) => {
+        log('🎉 Biblioteca inicializada!');
+        const ui = event.detail.library;
+        log(`📊 Versão: ${ui.getVersion()}`);
+        log(`🧩 Componentes disponíveis: ${ui.getComponents().join(', ')}`);
+        log(`🎨 Tema atual: ${ui.getCurrentTheme()}`);
+      });
+      
+      // Verificar se os estilos foram carregados
+      setTimeout(() => {
+        const styles = document.querySelectorAll('style');
+        log(`🎨 Estilos carregados: ${styles.length}`);
+        
+        // Verificar se as variáveis CSS estão definidas
+        const root = document.documentElement;
+        const computedStyle = getComputedStyle(root);
+        const primaryColor = computedStyle.getPropertyValue('--primary-500');
+        log(`🎨 Cor primária: ${primaryColor || 'não definida'}`);
+        
+        // Verificar se os componentes têm estilos
+        const buttons = document.querySelectorAll('[data-librarindia="button"]');
+        const inputs = document.querySelectorAll('[data-librarindia="input"]');
+        const cards = document.querySelectorAll('[data-librarindia="card"]');
+        
+        log(`🔘 Botões encontrados: ${buttons.length}`);
+        log(`📝 Inputs encontrados: ${inputs.length}`);
+        log(`🃏 Cards encontrados: ${cards.length}`);
+        
+        // Verificar classes CSS aplicadas
+        if (buttons.length > 0) {
+          const firstButton = buttons[0];
+          const buttonClasses = firstButton.className;
+          log(`🔘 Classes do primeiro botão: ${buttonClasses}`);
+        }
+        
+        if (inputs.length > 0) {
+          const firstInput = inputs[0];
+          const inputClasses = firstInput.className;
+          log(`📝 Classes do primeiro input: ${inputClasses}`);
+        }
+        
+        if (cards.length > 0) {
+          const firstCard = cards[0];
+          const cardClasses = firstCard.className;
+          log(`🃏 Classes do primeiro card: ${cardClasses}`);
+        }
+      }, 1000);
+      
+    } catch (error) {
+      log(`❌ Erro ao carregar biblioteca: ${error.message}`);
+      console.error('Erro completo:', error);
+    }
+  </script>
+</body>
+</html>
