@@ -392,8 +392,6 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 
 - **Documentação**: [docs.librarindia-ui.com](https://docs.librarindia-ui.com)
 - **Issues**: [GitHub Issues](https://github.com/seu-usuario/librarindia-ui/issues)
-- **Discord**: [Comunidade Discord](https://discord.gg/librarindia-ui)
-- **Email**: suporte@librarindia-ui.com
 
 ## 🗺️ Roadmap
 
@@ -410,7 +408,3 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 - [ ] Plugin para React
 
 
-
-
-
-**Librarindia UI** - Construindo interfaces modernas e acessíveis 🚀
